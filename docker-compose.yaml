@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    container_name: hw03-web
+    environment:
+      PORT: 3000
+      # щоб час у ключах data.json збігався з локальним, а не був UTC
+      TZ: Europe/Kyiv
+    ports:
+      - "3000:3000"
+    volumes:
+      # storage/data.json живе на хості, а не всередині контейнера
+      - ./storage:/app/storage
